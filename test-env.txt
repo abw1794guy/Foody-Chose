@@ -1,0 +1,9 @@
+# 請將此檔案重新命名為 .env 並填入您的 Google Places API 金鑰
+
+# Google Places API 金鑰
+# 請前往 https://console.cloud.google.com/ 建立專案並啟用 Places API
+# 然後建立 API 金鑰並填入下方
+GOOGLE_API_KEY=your_google_places_api_key_here
+
+# 伺服器端口 (可選)
+PORT=3000 

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食選擇器 - 拉霸選餐廳</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 歡迎頁面 -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <h1 class="title">🍽️ 美食選擇器</h1>
+                <p class="subtitle">讓拉霸幫您決定今天吃什麼！</p>
+                <div class="food-icons">
+                    🍜 🍕 🍣 🥘 🍔 🥗 🍰 ☕
+                </div>
+                <button id="start-btn" class="btn-primary">開始選擇</button>
+            </div>
+        </div>
+
+        <!-- 餐廳類型選擇頁面 -->
+        <div id="type-selection" class="screen">
+            <div class="type-content">
+                <h2>今天想吃什麼類型的美食？</h2>
+                <div class="type-grid">
+                    <button class="type-btn" data-type="中式">🍜 中式</button>
+                    <button class="type-btn" data-type="日式">🍣 日式</button>
+                    <button class="type-btn" data-type="韓式">🥘 韓式</button>
+                    <button class="type-btn" data-type="泰式">🍛 泰式</button>
+                    <button class="type-btn" data-type="義式">🍕 義式</button>
+                    <button class="type-btn" data-type="美式">🍔 美式</button>
+                    <button class="type-btn" data-type="法式">🥖 法式</button>
+                    <button class="type-btn" data-type="印度">🍛 印度</button>
+                    <button class="type-btn" data-type="越南">🍜 越南</button>
+                    <button class="type-btn" data-type="墨西哥">🌮 墨西哥</button>
+                    <button class="type-btn" data-type="燒烤">🔥 燒烤</button>
+                    <button class="type-btn" data-type="火鍋">🍲 火鍋</button>
+                    <button class="type-btn" data-type="素食">🥗 素食</button>
+                    <button class="type-btn" data-type="海鮮">🦐 海鮮</button>
+                    <button class="type-btn" data-type="甜點">🍰 甜點</button>
+                    <button class="type-btn" data-type="咖啡">☕ 咖啡</button>
+                    <button class="type-btn" data-type="速食">🍟 速食</button>
+                    <button class="type-btn" data-type="酒吧">🍺 酒吧</button>
+                    <button class="type-btn" data-type="披薩">🍕 披薩</button>
+                    <button class="type-btn" data-type="壽司">🍣 壽司</button>
+                </div>
+                <button id="back-btn" class="btn-secondary">返回</button>
+            </div>
+        </div>
+
+        <!-- 拉霸頁面 -->
+        <div id="slot-machine" class="screen">
+            <div class="slot-content">
+                <h2 id="selected-type">正在搜尋 <span id="type-name"></span> 餐廳...</h2>
+                
+                <div class="slot-container">
+                    <div class="slot-window">
+                        <div class="slot-reel" id="slot-reel">
+                            <!-- 餐廳卡片會在這裡動態生成 -->
+                        </div>
+                    </div>
+                    <div class="slot-handle">
+                        <div class="handle-knob"></div>
+                        <div class="handle-bar"></div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="spin-btn" class="btn-primary" disabled>拉下拉霸</button>
+                    <button id="reset-btn" class="btn-secondary">重新選擇</button>
+                </div>
+
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>正在搜尋附近的高評分餐廳...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 結果頁面 -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <h2>🎉 恭喜！您選中了</h2>
+                <div class="selected-restaurant">
+                    <div class="restaurant-image">
+                        <img id="result-image" src="" alt="餐廳圖片">
+                    </div>
+                    <div class="restaurant-info">
+                        <h3 id="result-name"></h3>
+                        <div class="rating">
+                            <span id="result-rating"></span>
+                            <span id="result-ratings-count"></span>
+                        </div>
+                        <p id="result-address"></p>
+                        <div class="price-level" id="result-price"></div>
+                    </div>
+                </div>
+                
+                <!-- 評論區域 -->
+                <div class="reviews-section">
+                    <h3>最新評論</h3>
+                    <div id="reviews-container" class="reviews-container">
+                        <!-- 評論會在這裡動態生成 -->
+                    </div>
+                </div>
+                </div>
+                <div class="action-buttons">
+                    <button id="try-again-btn" class="btn-primary">再玩一次</button>
+                    <button id="new-type-btn" class="btn-secondary">選擇其他類型</button>
+                    <a id="maps-link" href="#" target="_blank" class="btn-maps">
+                        <span>🗺️</span> 在 Google Maps 中查看
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
